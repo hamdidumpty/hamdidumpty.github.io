@@ -176,12 +176,98 @@
   background: #F0B72D;
   transform: scale(1.04);
 }
+body {
+  background: #0b0d12;
+}
+
+.milk {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  filter: url(#goo);
+}
+.blob-wrap {
+  position: absolute;
+  will-change: transform;
+}
+.blob {
+  border-radius: 50%;
+  background: #fffef9;
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(80px, -110px) scale(1.15); }
+  66%      { transform: translate(-90px, 60px) scale(0.9); }
+}
+
+/* Text layer: sits on top of the milk, not filtered */
+.milk-text {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.blob-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #0b0d12;
+  font-family: "Comic Neue", "Comic Sans MS", "Comic Sans", cursive;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: float 7s ease-in-out infinite;
+}
+.player {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
+<!-- Gooey filter that makes the blobs merge like liquid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Floating milk blobs -->
+<div class="milk" aria-hidden="true">
+  <div class="blob-wrap" data-i="0" data-speed="0.15" style="left:5%;  top:10%;"><div class="blob" style="width:140px;height:140px;animation-duration:7s;"></div></div>
+  <div class="blob-wrap" data-i="1" data-speed="0.35" style="left:70%; top:5%;"><div class="blob" style="width:200px;height:200px;animation-duration:9s;animation-delay:-3s;"></div></div>
+  <div class="blob-wrap" data-i="2" data-speed="0.25" style="left:40%; top:35%;"><div class="blob" style="width:110px;height:110px;animation-duration:6s;animation-delay:-4s;"></div></div>
+  <div class="blob-wrap" data-i="3" data-speed="0.5"  style="left:85%; top:55%;"><div class="blob" style="width:160px;height:160px;animation-duration:8s;animation-delay:-2s;"></div></div>
+  <div class="blob-wrap" data-i="4" data-speed="0.2"  style="left:10%; top:60%;"><div class="blob" style="width:180px;height:180px;animation-duration:10s;animation-delay:-6s;"></div></div>
+  <div class="blob-wrap" data-i="5" data-speed="0.4"  style="left:55%; top:80%;"><div class="blob" style="width:130px;height:130px;animation-duration:6.5s;animation-delay:-5s;"></div></div>
+  <div class="blob-wrap" data-i="6" data-speed="0.3"  style="left:25%; top:90%;"><div class="blob" style="width:170px;height:170px;animation-duration:8.5s;animation-delay:-7s;"></div></div>
+</div>
+
+<!-- Text on the blobs (same positions, sizes and timings as above) -->
+<div class="milk-text" aria-hidden="true">
+  <div class="blob-wrap" data-i="0" data-speed="0.15" style="left:5%;  top:10%;"><div class="blob-label" style="width:140px;height:140px;font-size:17px;animation-duration:7s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="1" data-speed="0.35" style="left:70%; top:5%;"><div class="blob-label" style="width:200px;height:200px;font-size:24px;animation-duration:9s;animation-delay:-3s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="2" data-speed="0.25" style="left:40%; top:35%;"><div class="blob-label" style="width:110px;height:110px;font-size:13px;animation-duration:6s;animation-delay:-4s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="3" data-speed="0.5"  style="left:85%; top:55%;"><div class="blob-label" style="width:160px;height:160px;font-size:19px;animation-duration:8s;animation-delay:-2s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="4" data-speed="0.2"  style="left:10%; top:60%;"><div class="blob-label" style="width:180px;height:180px;font-size:22px;animation-duration:10s;animation-delay:-6s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="5" data-speed="0.4"  style="left:55%; top:80%;"><div class="blob-label" style="width:130px;height:130px;font-size:15px;animation-duration:6.5s;animation-delay:-5s;">immak 7aleeb</div></div>
+  <div class="blob-wrap" data-i="6" data-speed="0.3"  style="left:25%; top:90%;"><div class="blob-label" style="width:170px;height:170px;font-size:20px;animation-duration:8.5s;animation-delay:-7s;">immak 7aleeb</div></div>
+</div>
   <main class="player">
   <div class="video-wrap">
   <div class="video-wrap">
@@ -277,6 +363,27 @@
     audio.addEventListener("ended", next);
 
     loadTrack(0);
+// Milk blobs react to scrolling (moves both the milk and the text layers)
+const blobWraps = document.querySelectorAll(".blob-wrap");
+let scrollTicking = false;
+
+function updateMilk() {
+  const y = window.scrollY;
+  blobWraps.forEach((el) => {
+    const i = parseFloat(el.dataset.i);
+    const speed = parseFloat(el.dataset.speed);
+    const sway = Math.sin(y / 150 + i) * 100;
+    el.style.transform = "translate(" + sway + "px, " + (-y * speed) + "px)";
+  });
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(updateMilk);
+    scrollTicking = true;
+  }
+}, { passive: true });
   </script>
 </body>
 </html>
