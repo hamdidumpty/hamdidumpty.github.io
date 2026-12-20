@@ -1,2 +1,2 @@
-# hamdidumpty.github.com
+# hamdidumpty.github.io
 landing page
