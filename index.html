@@ -91,7 +91,29 @@
     @media (min-width: 768px) {
       .player { max-width: 560px; padding: 28px; }
     }
+.spotify-wrap {
+  text-align: center;
+  margin-top: 20px;
+}
+.spotify-btn {
+  display: inline-block;
+  background: #1DB954;
+  color: #000;
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 12px 32px;
+  border-radius: 500px;
+}
+.spotify-btn:hover {
+  background: #1ED760;
+  transform: scale(1.04);
+}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
   <main class="player">
@@ -109,6 +131,9 @@
     <ol class="tracklist" id="tracklist"></ol>
 
     <audio id="audio"></audio>
+<div class="spotify-wrap">
+  <a class="spotify-btn" href="https://open.spotify.com/artist/5lvWolNSvNh6LCzobjcvZx" target="_blank" rel="noopener">My spotify</a>
+</div>
   </main>
 
   <script>
